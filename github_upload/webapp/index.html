@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Birge — Инклюзивті жұмыс іздеу</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header class="app-header">
+        <div class="header-top">
+            <div>
+                <h1>💼 Birge</h1>
+                <p class="subtitle">Мүгедектігі бар жандарға арналған бос орындар</p>
+            </div>
+            <button id="fontToggle" class="a11y-btn" type="button" title="Шрифтті үлкейту">
+                А+
+            </button>
+        </div>
+
+        <div class="search-box">
+            <input
+                type="search"
+                id="searchInput"
+                placeholder="🔍 Жұмыс, компания немесе қала іздеу..."
+                aria-label="Іздеу"
+            >
+        </div>
+
+        <div class="filter-chips" id="formatChips">
+            <button class="chip active" data-format="">Барлығы</button>
+            <button class="chip" data-format="🏠 Қашықтан (Удалённо)">🏠 Қашықтан</button>
+            <button class="chip" data-format="🔄 Гибрид">🔄 Гибрид</button>
+            <button class="chip" data-format="🏢 Кеңседе">🏢 Кеңседе</button>
+        </div>
+
+        <select id="categorySelect" class="category-select" aria-label="Санат">
+            <option value="">📂 Барлық санаттар</option>
+            <option value="💻 IT және бағдарламалау">💻 IT және бағдарламалау</option>
+            <option value="🎨 Дизайн және контент">🎨 Дизайн және контент</option>
+            <option value="🎧 Қолдау қызметі / Call-орталық">🎧 Қолдау қызметі / Call-орталық</option>
+            <option value="📊 Бухгалтерия және құжаттар">📊 Бухгалтерия және құжаттар</option>
+            <option value="🏢 Кеңсе / Әкімшілік">🏢 Кеңсе / Әкімшілік</option>
+            <option value="📦 Басқа сала">📦 Басқа сала</option>
+        </select>
+    </header>
+
+    <main class="container">
+        <div id="statusText" class="status-text">Жүктелуде...</div>
+        <div id="vacancyList" class="vacancy-list"></div>
+    </main>
+
+    <!-- Вакансия толық ақпарат модалы -->
+    <div id="detailModal" class="modal hidden" role="dialog" aria-modal="true">
+        <div class="modal-content">
+            <button id="closeDetail" class="close-btn" type="button" aria-label="Жабу">✕</button>
+            <div id="detailBody"></div>
+
+            <div class="action-tabs">
+                <button id="tabApply" class="tab-btn active" type="button">✅ Өтініш жіберу</button>
+                <button id="tabAsk" class="tab-btn" type="button">💬 Сұрақ қою</button>
+            </div>
+
+            <form id="applyForm" class="action-form">
+                <label for="applyPhone">Байланыс нөмірі (міндетті емес):</label>
+                <input id="applyPhone" type="text" placeholder="+7 777 123 45 67">
+                <label for="applyMessage">Қысқаша хат:</label>
+                <textarea id="applyMessage" rows="3" placeholder="Өзіңіз туралы немесе тәжірибеңіз жайлы жазыңыз..."></textarea>
+                <button type="submit" class="primary-btn">✅ Өтінішті жіберу</button>
+            </form>
+
+            <form id="askForm" class="action-form hidden">
+                <label for="askQuestion">Әкімшіге сұрағыңыз:</label>
+                <textarea id="askQuestion" rows="3" required placeholder="Жұмыс кестесі, жалақы немесе жағдайлар туралы сұраңыз..."></textarea>
+                <button type="submit" class="primary-btn secondary-accent">💬 Сұрақ жіберу</button>
+            </form>
+
+            <div id="formFeedback" class="feedback hidden"></div>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
